@@ -1,6 +1,7 @@
 using backend.dbcontext;
 using backend.interfaces;
 using backend.models;
+using Hangfire;
 using Microsoft.EntityFrameworkCore;
 
 namespace backend.service;
@@ -21,6 +22,7 @@ public class EventReminderService : IEventReminderService
         _dbcontext = context;
     }
 
+    [DisableConcurrentExecution("event-reminders", timeoutSec: 0)]
     public async Task SendEventReminders()
     {
         var nextEvent = await _eventService.GetUpcomingEvents(1);
@@ -52,6 +54,7 @@ public class EventReminderService : IEventReminderService
         }
     }
 
+    [DisableConcurrentExecution("event-reminders", timeoutSec: 0)]
     public async Task QueueEventReminders()
     {
         var nextEvent = await _eventService.GetUpcomingEvents(1);
