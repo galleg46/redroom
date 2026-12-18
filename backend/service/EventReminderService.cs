@@ -22,7 +22,7 @@ public class EventReminderService : IEventReminderService
         _dbcontext = context;
     }
 
-    [DisableConcurrentExecution("event-reminders", timeoutSec: 0)]
+    [DisableConcurrentExecution("event-reminders", timeoutSec: 300)]
     public async Task SendEventReminders()
     {
         var nextEvent = await _eventService.GetUpcomingEvents(1);
@@ -54,7 +54,7 @@ public class EventReminderService : IEventReminderService
         }
     }
 
-    [DisableConcurrentExecution("event-reminders", timeoutSec: 0)]
+    [DisableConcurrentExecution("event-reminders", timeoutSec: 300)]
     public async Task QueueEventReminders()
     {
         var nextEvent = await _eventService.GetUpcomingEvents(1);
