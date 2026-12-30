@@ -21,10 +21,42 @@ public class EmailService : IEmailService
 
         message.From.Add(new MailboxAddress(_emailSettings.FromName, _emailSettings.FromEmail));
         message.To.Add(MailboxAddress.Parse(recipient));
-        message.Subject = $"TONIGHT {eventDate.Date.ToShortDateString()}: Red Room - {eventName}";
+        //message.Subject = $"TONIGHT {eventDate.Date.ToShortDateString()}: Red Room - {eventName}";
+        message.Subject = $"Another Red Room Milestone - Join Us TOMORROW";
 
         var messageBuilder = new BodyBuilder();
+        
         messageBuilder.HtmlBody = $"""
+                                  <p>2026 is almost over!</p>
+                                  
+                                  <p>&#x1F7E5;&#x1F50A;Come out with us and celebrate Red Room's next big milestone as we turn the calendar to 2027!&#x1F7E5;&#x1F50A;</p>
+                                  
+                                  <p>Tomorrow we play for 8 hours at an official venue and have a whole floor all to ourselves.</p>
+                                  
+                                  <p>On the downstairs level there will be 2 mixed genre stages.</p>
+                                  
+                                  <p>
+                                    Address: <br/>
+                                    <a href="https://www.google.com/maps/search/11400+W+Silver+Spring+Rd+Milwaukee,+WI++53225+United+States?entry=gmail&source=g">11400 W Silver Spring Rd<br/>
+                                    Milwaukee, WI 53225<br/>
+                                    United States</a>
+                                  </p>
+                                  
+                                  <p><a href="https://ticketstripe.com/events/2472109892070972">Tickets</a> - Buy online to avoid higher prices at the door.</p>
+
+
+                                  <p>&#x1F558;9:00 PM till 5:00 AM &#x1F305;</p>
+
+                                  <p>
+                                    R. - Respect<br/>
+                                    E. - Engage<br/>
+                                    D. - Deliver<br/><br/>
+                                  
+                                    See you soon, <br/>
+                                    Red Room team
+                                  </p>
+                                  """;
+        /*messageBuilder.HtmlBody = $"""
                                   <p>
                                     Thanks for filling out the waiver on our website! Here's all the info you need. 
                                     Please read ALL details CAREFULLY! YOU are responsible for keeping the underground alive.
@@ -62,7 +94,7 @@ public class EmailService : IEmailService
                                   <p>&#x1F559;10:00 PM till late&#x1F305;</p>
 
                                   <p>Message Owen with any questions and follow to stay up to date with <a href="https://www.instagram.com/red_room_ofc">Red Room!</a></p>
-                                  """;
+                                  """;*/
 
         message.Body = messageBuilder.ToMessageBody();
 
