@@ -22,7 +22,7 @@ public class EmailService : IEmailService
         message.From.Add(new MailboxAddress(_emailSettings.FromName, _emailSettings.FromEmail));
         message.To.Add(MailboxAddress.Parse(recipient));
         //message.Subject = $"TONIGHT {eventDate.Date.ToShortDateString()}: Red Room - {eventName}";
-        message.Subject = $"Another Red Room Milestone - Join Us TOMORROW";
+        message.Subject = $"Another Red Room Milestone - Join us in 24 HOURS";
 
         var messageBuilder = new BodyBuilder();
         
