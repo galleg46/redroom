@@ -22,38 +22,34 @@ public class EmailService : IEmailService
         message.From.Add(new MailboxAddress(_emailSettings.FromName, _emailSettings.FromEmail));
         message.To.Add(MailboxAddress.Parse(recipient));
         //message.Subject = $"TONIGHT {eventDate.Date.ToShortDateString()}: Red Room - {eventName}";
-        message.Subject = $"Another Red Room Milestone - Join us in 24 HOURS";
+        message.Subject = $"TONIGHT 12/31/2026: Red Room - NYE @ Castle (Rock Country MKE)";
 
         var messageBuilder = new BodyBuilder();
         
         messageBuilder.HtmlBody = $"""
-                                  <p>2026 is almost over!</p>
+                                  <p>Turn the calendar with Red Room TONIGHT!</p>
                                   
-                                  <p>&#x1F7E5;&#x1F50A;Come out with us and celebrate Red Room's next big milestone as we turn the calendar to 2027!&#x1F7E5;&#x1F50A;</p>
+                                  <p>When? 9 PM start | 5 AM end </p>
                                   
-                                  <p>Tomorrow we play for 8 hours at an official venue and have a whole floor all to ourselves.</p>
+                                  <p>Where? <b>Look for the red light @</b> <a href="https://www.google.com/maps/search/11400+W+Silver+Spring+Rd+Milwaukee,+WI++53225+United+States?entry=gmail&source=g">11400 W Silver Spring Rd
+                                  Milwaukee, WI 53225</a>&#x1F4A1;&#x1F534;</p>
                                   
-                                  <p>On the downstairs level there will be 2 mixed genre stages.</p>
+                                  <p>What to expect? This is a full Red Room production, expect our usual sound (pushed harder), lighting, and atmosphere. We have a whole floor to work with and downstairs you can find 2 separate stages paying mixed genres.
+                                  As always please maintain proper dance floor etiquette (limit phone usage and conversation)</p>
                                   
                                   <p>
-                                    Address: <br/>
-                                    <a href="https://www.google.com/maps/search/11400+W+Silver+Spring+Rd+Milwaukee,+WI++53225+United+States?entry=gmail&source=g">11400 W Silver Spring Rd<br/>
-                                    Milwaukee, WI 53225<br/>
-                                    United States</a>
+                                    Safety always comes first. If you feel uncomfortable at any time, or see something - say something. Go to the ticketing booth or ask for Owen, Henry, or Joel.
                                   </p>
                                   
                                   <p><a href="https://ticketstripe.com/events/2472109892070972">Tickets</a> - Buy online to avoid higher prices at the door.</p>
 
 
-                                  <p>&#x1F558;9:00 PM till 5:00 AM &#x1F305;</p>
+                                  <p>Message Owen with any questions and follow to stay up to date with <a href="https://www.instagram.com/red_room_ofc">Red Room!</a></p>
 
                                   <p>
                                     R. - Respect<br/>
                                     E. - Engage<br/>
-                                    D. - Deliver<br/><br/>
-                                  
-                                    See you soon, <br/>
-                                    Red Room team
+                                    D. - Deliver
                                   </p>
                                   """;
         /*messageBuilder.HtmlBody = $"""
